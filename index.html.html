@@ -1,0 +1,73 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css">
+        
+        <body>
+           <div class="todo" style="display: flex;">
+           <input id="task" type="text" placeholder="to-do" style="
+  padding: 10px;
+  border: 1px solid rgb(128, 128, 128);
+  border-radius: 4px;">
+           <button id="butn" onclick="handleclick()">Addtask</button>
+           
+           </div>
+
+            <script>
+                let divele=document.querySelector(".todo") 
+                console.log(divele)
+                
+                let input=document.getElementById("task")
+                console.log(input)
+
+                let btn=document.getElementById("butn")
+                console.log(btn)
+                
+                
+                input.addEventListener("input",(e)=>{
+                    console.log(input.value)
+                    let value=input.value;
+                }
+            
+            )
+           
+            
+           function createtask(){
+            let typedValue = input.value; 
+             input.value = "";   
+
+            let newdiv=document.createElement("div")
+           newdiv.classList.add("box");
+           console.log(newdiv)
+          
+           let newinput=document.createElement("input")
+           newinput.classList.add("inp")
+           newinput.value = typedValue; 
+           console.log(newinput)
+
+        
+           
+           
+
+           let delbtn=document.createElement("button")
+           delbtn.classList.add("dbtn")
+           delbtn.innerText="Delet"
+           
+
+        
+             delbtn.addEventListener("click", () => {
+            newdiv.remove();
+        });
+           
+           newdiv.append(newinput,delbtn);
+           document.body.appendChild(newdiv)
+
+            }
+
+         btn.addEventListener("click",createtask);
+        
+                 
+
+            </script>
+        </body>
+    </head>
+</html>
